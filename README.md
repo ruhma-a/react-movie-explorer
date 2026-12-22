@@ -21,11 +21,14 @@ This project implements the core API functionalities and other project requireme
 * The Movie Database (TMDB) API
 * Vanilla CSS (CSS Grid)
 
+## How the Token Stays Private
+The browser never talks to TMDB directly. It calls `/api/movies`, a small Vercel server function in `movie-explorer/api/movies.js`, which adds the token and returns the movies. On Vercel, the token is set as an environment variable named `TMDB_TOKEN`.
+
 ## Local Setup
 To run this project on your own machine:
 1. Clone this repository to your local environment.
-2. Run `npm install axios` to ensure dependencies are installed.
+2. Go to the `movie-explorer` folder and run `npm install`.
 3. Log in to your TMDB account and request an API Read Access Token.
-4. Create a `.env` file in the root folder of the project. 
-5. Secure your token inside the `.env` file using this exact format: `VITE_TMDB_TOKEN=your_token_here`.
+4. Create a `.env` file in the `movie-explorer` folder. 
+5. Secure your token inside the `.env` file using this exact format: `TMDB_TOKEN=your_token_here`. Do not add a `VITE_` prefix, because that would put the token in the public site code.
 6. Start the local development server (typically using `npm run dev`).
